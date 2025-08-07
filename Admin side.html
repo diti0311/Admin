@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Admin Dashboard</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background-color: #f1f1f1;
+    }
+    header {
+      background-color: #2c3e50;
+      color: white;
+      padding: 20px;
+      text-align: center;
+    }
+    .sidebar {
+      width: 200px;
+      background-color: #34495e;
+      height: 100vh;
+      position: fixed;
+      padding-top: 30px;
+    }
+    .sidebar a {
+      display: block;
+      color: white;
+      padding: 12px;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .sidebar a:hover {
+      background-color: #1abc9c;
+    }
+    .main {
+      margin-left: 220px;
+      padding: 20px;
+    }
+    .card {
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      margin-bottom: 20px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+    .card h3 {
+      margin-top: 0;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Admin Dashboard - Attendance System</h1>
+  </header>
+
+  <div class="sidebar">
+    <a onclick="showPage('dashboard')">Dashboard</a>
+    <a onclick="showPage('students')">Manage Students</a>
+    <a onclick="showPage('attendance')">Mark Attendance</a>
+    <a onclick="showPage('reports')">View Reports</a>
+    <a onclick="showPage('settings')">Settings</a>
+    <a onclick="logout()">Logout</a>
+  </div>
+
+  <div class="main" id="content">
+    <!-- Content will be shown here -->
+  </div>
+
+  <script>
+    function showPage(page) {
+      const content = document.getElementById("content");
+      let html = '';
+      if (page === 'dashboard') {
+        html = `
+          <div class="card">
+            <h3>Total Students</h3>
+            <p>120</p>
+          </div>
+          <div class="card">
+            <h3>Today’s Attendance Summary</h3>
+            <p>Present: 115</p>
+            <p>Absent: 5</p>
+          </div>
+          <div class="card">
+            <h3>System Logs</h3>
+            <p>Last Login: 07-Aug-2025 10:15 AM</p>
+            <p>Recent Activity: Attendance marked</p>
+          </div>`;
+      } else if (page === 'students') {
+        html = `
+          <div class="card">
+            <h3>Manage Students</h3>
+            <ul>
+              <li>Student ID: 101 - Daksha Patel</li>
+              <li>Student ID: 102 - Diti Patel</li>
+              <li>Student ID: 103 - Dhyan Patel</li>
+            </ul>
+          </div>`;
+      } else if (page === 'attendance') {
+        html = `
+          <div class="card">
+            <h3>Mark Attendance</h3>
+            <p>Select date and mark present/absent:</p>
+            <label><input type="checkbox" checked>Daksha Patel </label><br>
+            <label><input type="checkbox"> Diti Patel</label><br>
+            <label><input type="checkbox" checked> Dhyan Patel</label><br>
+          </div>`;
+      } else if (page === 'reports') {
+        html = `
+          <div class="card">
+            <h3>Reports</h3>
+            <p>Download Monthly or Weekly Attendance Reports</p>
+            <button>Download PDF</button>
+          </div>`;
+      } else if (page === 'settings') {
+        html = `
+          <div class="card">
+            <h3>Settings</h3>
+            <p>Change password, update profile, configure alerts</p>
+          </div>`;
+      }
+      content.innerHTML = html;
+    }
+
+    function logout() {
+      alert("You have been logged out successfully.");
+    }
+
+    // Show dashboard by default
+    window.onload = function() {
+      showPage('dashboard');
+    }
+  </script>
+</body>
+</html>
